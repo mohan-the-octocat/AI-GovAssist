@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.python_version
+__pycache__/
+*.pyc
+.pytest_cache/
+coverage/
+.vscode/
+.idea/

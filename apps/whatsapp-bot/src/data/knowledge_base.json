@@ -1,0 +1,38 @@
+[
+    {
+        "id": "1",
+        "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+        "category": "Financial",
+        "description": "A monthly pension scheme for senior citizens belonging to the Below Poverty Line (BPL) category.",
+        "eligibility": "60 years or above, BPL household.",
+        "benefits": "Rs. 200-500 per month depending on age.",
+        "link": "https://nsap.nic.in/"
+    },
+    {
+        "id": "2",
+        "name": "Ayushman Bharat PM-JAY (Senior Citizens 70+)",
+        "category": "Insurance",
+        "description": "Universal health coverage for all senior citizens aged 70 years and above, regardless of income status.",
+        "eligibility": "All Senior Citizens aged 70 years and above.",
+        "benefits": "Free health coverage of up to Rs. 5 Lakhs per year (separate top-up if family already covered).",
+        "link": "https://beneficiary.nha.gov.in/"
+    },
+    {
+        "id": "3",
+        "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+        "category": "Insurance",
+        "description": "Accidental death and disability insurance scheme.",
+        "eligibility": "18-70 years with a bank account (Entry stops at 70).",
+        "benefits": "Rs. 2 Lakhs for accidental death/full disability, Rs. 1 Lakh for partial disability.",
+        "link": "https://financialservices.gov.in/"
+    },
+    {
+        "id": "4",
+        "name": "Rashtriya Vayoshri Yojana",
+        "category": "Mobility",
+        "description": "Scheme for providing physical aids and assisted-living devices for Senior Citizens belonging to BPL category.",
+        "eligibility": "Senior Citizens (60+), BPL, suffering from age-related disability.",
+        "benefits": "Free distribution of aids like walking sticks, spectacles, hearing aids, wheelchairs, etc.",
+        "link": "https://socialjustice.gov.in/"
+    }
+]

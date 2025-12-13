@@ -1,0 +1,26 @@
+{
+  "name": "arogya-sahayak",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fullstack monorepo for AI Arogya Sahayak (WhatsApp Health Bot)",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "ai",
+    "health",
+    "senior-citizens",
+    "gcp",
+    "fastapi",
+    "react",
+    "monorepo"
+  ],
+  "author": "BMAD",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
