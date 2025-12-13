@@ -20,6 +20,39 @@ This monorepo is organized as follows:
 
 Refer to the `docs/architecture.md` for detailed development workflow and setup instructions.
 
+## Deployment
+
+This project includes a GitHub Actions pipeline (`.github/workflows/deploy.yml`) that automatically builds and deploys the application to Google Cloud Platform (GCP).
+
+### Prerequisites
+
+1.  **GCP Project**: You must have an active GCP project.
+2.  **Service Account**: Create a Service Account with the following roles:
+    *   `Artifact Registry Administrator`
+    *   `Storage Admin`
+    *   `Cloud Run Admin`
+    *   `Service Account User`
+    *   `Editor` (for Terraform to manage other resources)
+3.  **APIs Enabled**: Ensure the following APIs are enabled in your GCP project:
+    *   Artifact Registry API
+    *   Cloud Run API
+    *   Cloud Build API (optional, if using Cloud Build)
+    *   Cloud Storage API
+
+### GitHub Secrets
+
+Configure the following secrets in your GitHub repository settings (`Settings` > `Secrets and variables` > `Actions`):
+
+*   `GCP_PROJECT_ID`: Your Google Cloud Project ID.
+*   `GCP_SA_KEY`: The JSON key of the Service Account created above.
+
+### Pipeline Workflow
+
+On a push to `main`:
+1.  **Setup Infrastructure**: Runs `terraform apply` to provision the Artifact Registry and Storage Bucket.
+2.  **Deploy Backend**: Builds the Docker image for the `whatsapp-bot` and deploys it to Cloud Run.
+3.  **Deploy Frontend**: Builds the `admin-dashboard` React app and syncs the static files to the GCS Bucket.
+
 ## Tech Stack Highlights
 
 -   **Backend:** Python 3.10+, FastAPI
