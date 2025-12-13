@@ -1,4 +1,4 @@
-# AI Arogya Sahayak (WhatsApp Health Bot)
+# AI Gov Assist (WhatsApp Health Bot)
 
 This is the monorepo for the AI Arogya Sahayak project, a WhatsApp Health Bot designed to provide reliable, easy-to-access information on Central Government Health Schemes and other vital services for senior citizens.
 
