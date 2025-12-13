@@ -16,6 +16,55 @@ This monorepo is organized as follows:
 -   `scripts/`: Utility scripts for development and deployment.
 -   `docs/`: Project documentation (PRD, Architecture, User Stories, etc.).
 
+## Project Structure
+
+This monorepo is organized as follows:
+
+-   `apps/`: Contains independent applications.
+    -   `admin-dashboard/`: React-based frontend for administrative tasks (managing schemes, hospitals, monitoring).
+    -   `whatsapp-bot/`: Python FastAPI backend for handling WhatsApp webhooks, bot logic, AI/RAG, STT/TTS integration.
+-   `packages/`: Contains shared code and utilities.
+    -   `shared/`: Shared TypeScript and Python models, types, and constants to ensure consistency across frontend and backend.
+-   `infrastructure/`: Infrastructure as Code (IaC) definitions, primarily using Terraform for GCP deployments.
+-   `.github/workflows/`: GitHub Actions for CI/CD pipelines.
+-   `scripts/`: Utility scripts for development and deployment.
+-   `docs/`: Project documentation (PRD, Architecture, User Stories, etc.).
+
+## Architecture Diagram
+
+```plantuml
+@startuml
+!theme plain
+skinparam monochrome true
+
+actor User
+queue "WhatsApp API" as WhatsApp
+
+rectangle "AI Arogya Sahayak" {
+  component "Admin Dashboard\n(React, GCS)" as Frontend
+  component "WhatsApp Bot Backend\n(FastAPI, Cloud Run)" as Backend
+  database "GCP Cloud SQL\n(PostgreSQL)" as Database
+  collections "GCP Cloud Storage\n(Knowledge Base)" as KnowledgeBase
+  cloud "GCP Artifact Registry" as ArtifactRegistry
+
+  User -- Frontend : Manages
+  User -- WhatsApp : Messages
+  WhatsApp <-> Backend : Webhooks / Messages
+  Backend -- Database : Reads/Writes
+  Backend -- KnowledgeBase : Reads
+  Backend -- ArtifactRegistry : Pulls Image (via Cloud Run)
+
+  Frontend --> KnowledgeBase : Serves Static Files
+}
+
+@enduml
+```
+
+To render this diagram:
+1.  Install PlantUML (e.g., `brew install plantuml` or download from [plantuml.com](https://plantuml.com/)).
+2.  Save the above PlantUML code to a file (e.g., `docs/architecture.puml`).
+3.  Run `plantuml docs/architecture.puml` to generate `docs/architecture.png`.
+
 ## Getting Started
 
 Refer to the `docs/architecture.md` for detailed development workflow and setup instructions.
